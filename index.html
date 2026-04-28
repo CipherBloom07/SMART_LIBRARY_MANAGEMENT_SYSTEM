@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Library Logo" class="logo">
+    <nav id="navbar" style="display:none;">
+      <button onclick="showPage('books')">Books</button>
+      <button onclick="showPage('loanList')">Loans</button>
+      <button onclick="showPage('return')">Returns</button>
+      <button id="adminBtn" onclick="showPage('admin')">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Login Page -->
+    <section id="auth">
+      <h2>Login / Register</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <button onclick="register()">Register</button>
+    </section>
+
+    <!-- Books Page -->
+    <section id="books" style="display:none;">
+      <h2>Available Books</h2>
+      <div id="bookList"></div>
+
+      <!-- User Add Book -->
+      <h3>Add a Book</h3>
+      <input type="text" id="userBook" placeholder="Book Title">
+      <button onclick="addUserBook()">Add Book</button>
+    </section>
+
+    <!-- Loan Page (Borrow Form) -->
+    <section id="loan" style="display:none;">
+      <h2>Borrow Book</h2>
+      <input type="text" id="studentName" placeholder="Student Name">
+      <input type="text" id="studentId" placeholder="Student ID">
+      <button onclick="confirmBorrow()">Confirm Borrow</button>
+    </section>
+
+    <!-- Loan List Page -->
+    <section id="loanList" style="display:none;">
+      <h2>Current Loans</h2>
+      <div id="loanInventory"></div>
+    </section>
+
+    <!-- Return Page -->
+    <section id="return" style="display:none;">
+      <h2>Return Book</h2>
+      <input type="text" id="returnName" placeholder="Student Name">
+      <input type="text" id="returnId" placeholder="Student ID">
+      <button onclick="confirmReturn()">Confirm Return</button>
+    </section>
+
+    <!-- Admin Page -->
+    <section id="admin" style="display:none;">
+      <h2>Admin Tools</h2>
+      <input type="text" id="newBook" placeholder="New Book Title">
+      <button onclick="addBook()">Add Book</button>
+      <div id="adminInventory"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Smart Library</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
